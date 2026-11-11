@@ -69,6 +69,7 @@ export function organisationJsonLd() {
     email: site.email,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: site.address,
       addressLocality: site.city,
       addressCountry: 'ZW',
     },

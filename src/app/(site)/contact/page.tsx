@@ -48,6 +48,8 @@ export default async function ContactPage() {
           <Reveal>
             <h2 className="t-label mb-3 text-teal-100">Studio</h2>
             <p className="t-body mb-8">
+              {site.address}
+              <br />
               {site.city}, {site.country}
             </p>
             <h2 className="t-label mb-3 text-teal-100">New business</h2>

@@ -123,6 +123,7 @@ export interface SiteSettings {
   email: string;
   phone: string;
   whatsapp: string;
+  address: string;
   city: string;
   country: string;
   social: { label: string; href: string }[];
@@ -134,6 +135,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     email: site.email,
     phone: site.phone,
     whatsapp: site.whatsapp,
+    address: site.address,
     city: site.city,
     country: site.country,
     social: site.social,
@@ -154,6 +156,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       email: v.email || fallback.email,
       phone: v.phone || fallback.phone,
       whatsapp: v.whatsapp || fallback.whatsapp,
+      address: v.address || fallback.address,
       city: v.city || fallback.city,
       country: v.country || fallback.country,
       social: social.length ? social : fallback.social,

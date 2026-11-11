@@ -43,6 +43,8 @@ export default async function ContactCta() {
         <Reveal>
           <h3 className="t-label mb-2 text-teal-100">Studio</h3>
           <p className="text-[.95rem] leading-relaxed">
+            {site.address}
+            <br />
             {site.city}, {site.country}
           </p>
         </Reveal>

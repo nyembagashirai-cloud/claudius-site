@@ -168,6 +168,7 @@ export async function saveSettings(formData: FormData) {
     email: String(formData.get('email') ?? '').trim(),
     phone: String(formData.get('phone') ?? '').trim(),
     whatsapp: String(formData.get('whatsapp') ?? '').trim(),
+    address: String(formData.get('address') ?? '').trim(),
     city: String(formData.get('city') ?? '').trim(),
     country: String(formData.get('country') ?? '').trim(),
     instagram: String(formData.get('instagram') ?? '').trim(),

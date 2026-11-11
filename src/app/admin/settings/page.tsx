@@ -5,7 +5,7 @@ import { saveSettings } from '../actions';
 export const dynamic = 'force-dynamic';
 
 interface SiteSettings {
-  email?: string; phone?: string; whatsapp?: string; city?: string; country?: string;
+  email?: string; phone?: string; whatsapp?: string; address?: string; city?: string; country?: string;
   instagram?: string; linkedin?: string; facebook?: string;
   seoTitle?: string; seoDescription?: string;
 }
@@ -44,6 +44,10 @@ export default async function AdminSettings() {
               Country code first, digits only — e.g. 263772282549. Drives the floating WhatsApp
               button and the contact page. Clear it to hide both.
             </span>
+          </div>
+          <div className="a-field">
+            <label htmlFor="address">Street address</label>
+            <input id="address" name="address" defaultValue={s.address ?? site.address} />
           </div>
           <div className="a-field">
             <label htmlFor="city">City</label>

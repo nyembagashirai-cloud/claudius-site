@@ -34,9 +34,10 @@ export const site = {
     'creativity, technology and on-ground execution to build brands that matter.',
   url: resolveSiteUrl(),
   locale: 'en_ZW',
+  address: '8B Argylle Road, Avondale',
   city: 'Harare',
   country: 'Zimbabwe',
-  email: 'hello@claudiusco.co.zw',
+  email: 'info@claudiusco.co.zw',
   phone: '+263 77 228 2549',
   /** Digits only, country code first — the format wa.me expects. */
   whatsapp: '263772282549',
