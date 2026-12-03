@@ -1,7 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { applicationSchema, fieldErrors } from '@/lib/brand-audit';
 import { CAMPAIGN, brandAuditOpen } from '@/content/brand-audit';
+import { notifyNewApplication } from '@/lib/notify';
+import { absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -84,9 +86,14 @@ export async function POST(request: Request) {
     });
     if (recent) return NextResponse.json({ ok: true, duplicate: true });
 
-    await prisma.brandAuditApplication.create({
+    const saved = await prisma.brandAuditApplication.create({
       data: { ...data, contactConsent: true },
+      select: { id: true },
     });
+
+    // Email the team after the response is sent, so the applicant never waits
+    // on the mail provider and a mail failure can never lose an application.
+    after(() => notifyNewApplication(data, absoluteUrl(`/admin/applications/${saved.id}`)));
 
     await prisma.campaignEvent
       .create({

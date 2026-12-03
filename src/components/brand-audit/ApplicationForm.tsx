@@ -255,7 +255,7 @@ export default function ApplicationForm() {
         <textarea
           id={id}
           name={key}
-          rows={4}
+          rows={3}
           required
           aria-required
           aria-invalid={err ? true : undefined}

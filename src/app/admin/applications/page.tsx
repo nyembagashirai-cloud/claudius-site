@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notificationsConfigured } from '@/lib/notify';
 import { prisma } from '@/lib/db/client';
 import {
   BRAND_AUDIT_CLOSES_AT,
@@ -86,6 +87,13 @@ export default async function AdminApplications({
           Export CSV{activeStatus ? ` (${STATUS_LABEL[activeStatus]})` : ''}
         </a>
       </div>
+
+      {notificationsConfigured() ? null : (
+        <p className="a-note">
+          Email alerts are off. New applications are saved here but nobody is emailed. Add RESEND_API_KEY to the
+          site’s environment to send an alert to {process.env.NOTIFY_TO || 'info@claudiusco.co.zw'} for each one.
+        </p>
+      )}
 
       <div className="a-grid3">
         <div className="a-card">

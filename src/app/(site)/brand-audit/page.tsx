@@ -98,8 +98,15 @@ export default async function BrandAuditPage() {
         />
 
         <div className="ba-hero-foot">
-          <Reveal delay={260}>
+          <Reveal delay={260} className="ba-hero-left">
             <p className="cta-sub">Let’s find out.</p>
+            <ul className="ba-thumbs" aria-label="Examples of our work">
+              {FRAMES.map((f) => (
+                <li key={f.note} className="ba-thumb">
+                  <Media media={f.media} fill sizes="120px" />
+                </li>
+              ))}
+            </ul>
           </Reveal>
           <Reveal delay={340} className="ba-hero-copy">
             <p className="t-body-l">
@@ -118,82 +125,73 @@ export default async function BrandAuditPage() {
             )}
           </Reveal>
         </div>
-
-        <ul className="ba-frames" aria-label="Where a brand shows up">
-          {FRAMES.map((f, i) => (
-            <Reveal as="li" key={f.note} delay={420 + i * 90} className="ba-frame">
-              <div className="ba-frame-media">
-                <Media media={f.media} fill sizes="(max-width: 700px) 46vw, 26vw" priority={i === 0} />
-                <span className="ph-corner tl" aria-hidden />
-                <span className="ph-corner br" aria-hidden />
-              </div>
-              <p className="t-index ba-frame-note">
-                {String(i + 1).padStart(2, '0')} · {f.note}
-              </p>
-            </Reveal>
-          ))}
-        </ul>
       </section>
 
       {/* ------------------------------------------------------- COVERS */}
-      <section className="ground-ink wrap py-[var(--section)]" data-ground="dark">
-        <p className="t-label mb-5 text-teal-300">What the audit covers</p>
-        <SplitLines className="t-display-xl max-w-[14ch]" lines={['SIX THINGS', 'WE LOOK AT.']} />
-        <ol className="ba-covers">
-          {auditCovers.map((c, i) => (
-            <Reveal as="li" key={c.title} delay={i * 60} className="ba-cover">
-              <span className="t-index text-teal-300">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="ba-cover-title">{c.title}</h3>
-              <p className="t-body text-white/75">{c.text}</p>
-            </Reveal>
-          ))}
-        </ol>
+      <section className="ground-ink wrap ba-section" data-ground="dark">
+        <div className="ba-split">
+          <div>
+            <p className="t-label mb-4 text-teal-300">The audit</p>
+            <h2 className="t-heading-m">What we look at</h2>
+          </div>
+          <ol className="ba-covers">
+            {auditCovers.map((c, i) => (
+              <li key={c.title} className="ba-cover">
+                <span className="t-index text-teal-300">{String(i + 1).padStart(2, '0')}</span>
+                <span>{c.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* -------------------------------------------------- WHO + HOW */}
-      <section className="wrap py-[var(--section)]" data-ground="light">
-        <div className="ba-who">
+      <section className="wrap ba-section" data-ground="light">
+        <div className="ba-split">
           <div>
-            <p className="t-label mb-5 text-teal-700">Who should apply</p>
-            <SplitLines className="t-display-l max-w-[15ch]" lines={['BRANDS ALREADY', 'IN MARKET,', 'READY TO GROW.']} />
+            <p className="t-label mb-4 text-teal-700">Who should apply</p>
+            <h2 className="t-heading-m max-w-[18ch]">Brands already in market, ready to grow</h2>
           </div>
-          <Reveal className="ba-who-copy">
-            <p className="t-body-l">
-              Businesses and organisations in Zimbabwe that already have a product or service on the market,
-              have an existing brand presence and want to grow, reposition or improve their marketing in 2027.
-            </p>
-          </Reveal>
+          <p className="t-body-l">
+            Businesses and organisations in Zimbabwe that already have a product or service on the market,
+            have an existing brand presence and want to grow, reposition or improve their marketing in 2027.
+          </p>
         </div>
 
-        <p className="t-label mb-6 mt-[clamp(72px,12vh,150px)] text-teal-700">How it works</p>
-        <ol className="approach-list">
-          {auditProcess.map((p, i) => (
-            <li key={p.step} className="approach-row">
-              <span className="t-index text-graphite">{String(i + 1).padStart(2, '0')}</span>
-              <span className="approach-word">{p.step}</span>
-              <span className="approach-note t-body">{p.text}</span>
-            </li>
-          ))}
-        </ol>
-        <Reveal>
-          <p className="ba-note">
-            Applying does not guarantee selection. Our team reviews every application and chooses a limited
-            number of businesses for a full audit.
-          </p>
-        </Reveal>
+        <div className="ba-split mt-[clamp(56px,9vh,104px)]">
+          <div>
+            <p className="t-label mb-4 text-teal-700">How it works</p>
+            <h2 className="t-heading-m">Three steps</h2>
+          </div>
+          <div>
+            <ol className="ba-steps">
+              {auditProcess.map((p, i) => (
+                <li key={p.step} className="ba-step">
+                  <span className="t-index text-graphite">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="ba-step-word">{p.step.charAt(0) + p.step.slice(1).toLowerCase()}</span>
+                  <span className="t-body text-graphite">{p.text}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="ba-note">
+              Applying does not guarantee selection. Our team reviews every application and chooses a limited
+              number of businesses for a full audit.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* ---------------------------------------------------- APPLY */}
       <section
         id="apply"
-        className="wrap scroll-mt-0 bg-teal-700 pb-[var(--section)] pt-[var(--section)] text-white"
+        className="wrap ba-section bg-teal-700 text-white"
         data-ground="dark"
         aria-labelledby="apply-heading"
       >
         {open && !accepting ? (
           <div className="ba-closed">
             <p className="t-label mb-5 text-teal-100">Free brand audit · 2027</p>
-            <h2 id="apply-heading" className="t-display-xl max-w-[14ch]">
+            <h2 id="apply-heading" className="t-display-l max-w-[14ch]">
               APPLICATIONS OPEN SOON.
             </h2>
             <p className="t-body-l mt-8 max-w-[50ch] text-white/85">
@@ -209,14 +207,13 @@ export default async function BrandAuditPage() {
             <p className="t-label mb-5 text-teal-100">Apply by {DEADLINE_LABEL}</p>
             <SplitLines
               as="h2"
-              className="t-display-xl"
+              className="t-display-l"
               lines={['SEE YOUR BRAND', <span key="c" className="text-teal-100">CLEARLY.</span>]}
             />
             <span id="apply-heading" className="sr-only">Apply for your free brand audit</span>
             <Reveal delay={160}>
-              <p className="t-body-l mb-[clamp(40px,7vh,80px)] mt-6 max-w-[52ch] text-white/85">
-                Tell us about your business and where you want it to go in 2027. It takes about five minutes.
-                Applications close at 11:59 p.m. on {DEADLINE_LABEL}, Zimbabwe time.
+              <p className="t-body mb-[clamp(32px,5vh,56px)] mt-5 max-w-[52ch] text-white/85">
+                It takes about five minutes. Applications close at 11:59 p.m. on {DEADLINE_LABEL}, Zimbabwe time.
               </p>
             </Reveal>
             <div className="ba-apply">
@@ -226,7 +223,7 @@ export default async function BrandAuditPage() {
         ) : (
           <div className="ba-closed">
             <p className="t-label mb-5 text-teal-100">Free brand audit · 2027</p>
-            <h2 id="apply-heading" className="t-display-xl max-w-[14ch]">
+            <h2 id="apply-heading" className="t-display-l max-w-[14ch]">
               APPLICATIONS HAVE CLOSED.
             </h2>
             <p className="t-body-l mt-8 max-w-[50ch] text-white/85">
