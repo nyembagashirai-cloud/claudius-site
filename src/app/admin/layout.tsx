@@ -9,6 +9,7 @@ const links = [
   { href: '/admin/media', label: 'Media' },
   { href: '/admin/clients', label: 'Clients' },
   { href: '/admin/enquiries', label: 'Enquiries' },
+  { href: '/admin/applications', label: 'Brand audit' },
   { href: '/admin/settings', label: 'Settings' },
 ];
 

@@ -1,4 +1,5 @@
 import Hero from '@/components/home/Hero';
+import BrandAuditPromo from '@/components/home/BrandAuditPromo';
 import SelectedWork from '@/components/home/SelectedWork';
 import StatementBand from '@/components/home/StatementBand';
 import ExperientialStrip from '@/components/home/ExperientialStrip';
@@ -22,6 +23,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <BrandAuditPromo />
       <SelectedWork projects={featured} total={all.length} />
       <StatementBand
         lines={['WE DON’T JUST', 'MARKET BRANDS.', 'WE HELP', 'BUILD THEM.']}

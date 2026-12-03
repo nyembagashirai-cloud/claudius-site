@@ -627,4 +627,147 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-bottom: 1px solid rgba(255,255,255,.25);
 }
 
+/* ============================================================
+   BRAND AUDIT CAMPAIGN — /brand-audit
+   ============================================================ */
+.ba-hero { padding-top: clamp(108px, 15vh, 170px); padding-bottom: var(--section); }
+.ba-hero-top {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap: 10px 24px;
+  padding-bottom: clamp(20px, 3vh, 32px); margin-bottom: clamp(24px, 4vh, 48px);
+  border-bottom: 1px solid rgba(10,10,10,.14);
+}
+.ba-deadline { color: var(--color-graphite); }
+.ba-headline {
+  font-size: clamp(2.1rem, min(8.2vw, 13vh), 9rem);
+  font-variation-settings: 'wdth' 115, 'wght' 800; line-height: .88; letter-spacing: -.035em;
+}
+.ba-hero-foot {
+  display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);
+  gap: clamp(24px, 5vw, 96px); margin-top: clamp(24px, 4vh, 52px); align-items: start;
+}
+.ba-hero-copy { max-width: 46ch; }
+.ba-cta { padding: 20px 30px; font-size: .78rem; }
+@media (max-width: 800px) {
+  .ba-hero-foot { grid-template-columns: 1fr; }
+  .ba-cta { width: 100%; justify-content: space-between; }
+}
+
+.ba-frames {
+  list-style:none; margin: clamp(56px, 10vh, 120px) 0 0; padding:0;
+  display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: var(--gutter); align-items:end;
+}
+.ba-frame:nth-child(1) { grid-column: 1 / span 5; }
+.ba-frame:nth-child(2) { grid-column: 6 / span 3; margin-bottom: clamp(48px, 10vh, 130px); }
+.ba-frame:nth-child(3) { grid-column: 9 / span 4; }
+.ba-frame-media { position:relative; aspect-ratio: 4 / 5; overflow:hidden; background: var(--color-fog); }
+.ba-frame-media img { transition: transform 900ms var(--ease); }
+.ba-frame:hover .ba-frame-media img { transform: scale(1.04); }
+.ba-frame-media .ph-corner { border-color: rgba(255,255,255,.85); }
+.ba-frame-note { margin-top: 12px; text-transform: uppercase; color: var(--color-graphite); }
+@media (max-width: 700px) {
+  .ba-frames { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .ba-frame:nth-child(1) { grid-column: 1 / -1; }
+  .ba-frame:nth-child(1) .ba-frame-media { aspect-ratio: 16 / 10; }
+  .ba-frame:nth-child(2), .ba-frame:nth-child(3) { grid-column: auto; margin-bottom: 0; }
+}
+
+.ba-covers {
+  list-style:none; margin: clamp(56px, 9vh, 110px) 0 0; padding:0;
+  display:grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+.ba-cover {
+  padding: clamp(26px, 4vh, 44px) clamp(0px, 2vw, 32px) clamp(30px, 5vh, 56px) 0;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  display:flex; flex-direction:column; gap: 14px;
+}
+.ba-cover-title {
+  font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  font-variation-settings: 'wdth' 110, 'wght' 800; line-height: .95; letter-spacing: -.03em;
+  transition: color 320ms var(--ease);
+}
+.ba-cover:hover .ba-cover-title { color: var(--color-teal-300); }
+@media (max-width: 900px) { .ba-covers { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .ba-covers { grid-template-columns: 1fr; } .ba-cover { padding-right: 0; } }
+
+.ba-who {
+  display:grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  gap: clamp(28px, 5vw, 96px); align-items: end;
+}
+@media (max-width: 800px) { .ba-who { grid-template-columns: 1fr; } }
+.ba-note {
+  margin-top: clamp(28px, 5vh, 48px); max-width: 62ch;
+  padding-left: 18px; border-left: 2px solid var(--color-teal-700);
+  color: var(--color-graphite); font-size: 1rem; line-height: 1.6;
+}
+
+/* Form — builds on the contact form's .field styles (white on teal). */
+.ba-apply { border-top: 1px solid rgba(255,255,255,.25); padding-top: clamp(32px, 5vh, 56px); max-width: 1100px; }
+.ba-form { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 30px 32px; }
+.ba-fieldset { grid-column: 1 / -1; display:grid; grid-template-columns: inherit; gap: inherit; border:0; margin:0; padding:0; min-width:0; }
+.ba-fieldset + .ba-fieldset { margin-top: clamp(20px, 3vh, 36px); }
+.ba-legend {
+  grid-column: 1 / -1; float:left; width:100%; padding:0 0 14px; margin-bottom: 6px;
+  display:flex; align-items:baseline; gap:14px;
+  font-size: clamp(1.25rem, 2vw, 1.75rem); font-variation-settings: 'wdth' 104, 'wght' 700; letter-spacing:-.02em;
+  border-bottom: 1px solid rgba(255,255,255,.25);
+}
+.ba-legend .t-index { color: var(--color-teal-100); }
+.ba-optional { text-transform:none; letter-spacing:0; font-family: var(--font-sans); opacity:.75; font-size: .95em; }
+.ba-legend .ba-optional { font-size: .6em; font-variation-settings: 'wdth' 100, 'wght' 400; }
+.ba-form .field label { color: #fff; }
+.ba-form .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 28px; }
+.ba-form .field input::placeholder, .ba-form .field textarea::placeholder { color: rgba(255,255,255,.5); }
+.ba-form .field input:focus-visible, .ba-form .field select:focus-visible, .ba-form .field textarea:focus-visible {
+  outline: 2px solid #fff; outline-offset: 4px; border-bottom-color: #fff;
+}
+.ba-form [data-invalid="true"] input, .ba-form [data-invalid="true"] select, .ba-form [data-invalid="true"] textarea {
+  border-bottom: 2px solid #fff;
+}
+.ba-hint { margin-top: 8px; font-size: .875rem; line-height: 1.45; color: rgba(255,255,255,.78); }
+.ba-error {
+  margin-top: 8px; font-size: .875rem; line-height: 1.4; color: #fff; font-variation-settings: 'wdth' 100, 'wght' 600;
+  display:flex; gap:8px; align-items:flex-start;
+}
+.ba-error::before { content:"!"; flex:0 0 auto; display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:#fff; color: var(--color-teal-900); font-size:.75rem; font-weight:800; margin-top:1px; }
+.ba-summary {
+  padding: 16px 20px; background: var(--color-teal-900); border-left: 3px solid #fff;
+  font-size: 1rem; line-height: 1.5;
+}
+.ba-summary:focus { outline: 2px solid #fff; outline-offset: 3px; }
+.ba-consents { display:flex; flex-direction:column; gap: 16px; margin-top: clamp(12px, 2vh, 24px); padding-top: 26px; border-top: 1px solid rgba(255,255,255,.25); }
+.ba-check { display:grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start; }
+.ba-check input {
+  appearance:none; width:24px; height:24px; margin:0; border:1.5px solid #fff; border-radius:2px;
+  display:grid; place-items:center; cursor:pointer; background: transparent;
+}
+.ba-check input:checked { background:#fff; }
+.ba-check input:checked::after { content:""; width:6px; height:11px; border: solid var(--color-teal-900); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+.ba-check input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ba-check label { font-size: 1rem; line-height: 1.5; cursor:pointer; }
+.ba-check[data-invalid="true"] input { border-width: 2.5px; }
+.ba-privacy { font-size: .875rem; line-height: 1.55; color: rgba(255,255,255,.78); max-width: 70ch; }
+.ba-hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+.ba-form .btn-lg { background:#fff; color: var(--color-teal-900); }
+.ba-form .btn-lg:hover { background: var(--color-teal-50); }
+@media (max-width: 700px) {
+  .ba-form { grid-template-columns: 1fr; }
+  .ba-form .btn-lg { width:100%; justify-content: space-between; padding: 20px 22px; }
+}
+.ba-done { border-top: 1px solid rgba(255,255,255,.25); padding-top: clamp(32px, 5vh, 56px); outline: none; }
+
+/* Homepage — a single quiet line pointing at the campaign. */
+.ba-promo {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 12px 28px;
+  padding-block: clamp(22px, 3.4vh, 34px);
+  border-top: 1px solid rgba(10,10,10,.14);
+  transition: background 420ms var(--ease), color 420ms var(--ease);
+}
+.ba-promo:hover { background: var(--color-teal-700); color:#fff; }
+.ba-promo-line { font-size: clamp(1.25rem, 2.6vw, 2.25rem); font-variation-settings: 'wdth' 106, 'wght' 700; letter-spacing:-.02em; line-height:1.05; }
+.ba-promo .t-label { color: var(--color-teal-700); transition: color 420ms var(--ease); }
+.ba-promo:hover .t-label { color: var(--color-teal-100); }
+.ba-promo .arrow { display:inline-block; transition: transform 320ms var(--ease); }
+.ba-promo:hover .arrow { transform: translateX(6px); }
+
 }

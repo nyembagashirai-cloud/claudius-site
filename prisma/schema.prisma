@@ -113,3 +113,62 @@ model Enquiry {
   message   String
   createdAt DateTime @default(now())
 }
+
+/// Free brand audit campaign (Dec 2026). One row per application, kept
+/// whether or not the business is selected, so the team can follow up.
+model BrandAuditApplication {
+  id                String   @id @default(cuid())
+  /// Client-generated key so a double-submit or a retry never makes two rows.
+  submissionKey     String   @unique
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  fullName          String
+  role              String
+  businessName      String
+  industry          String
+  email             String
+  phone             String
+  businessSummary   String
+  challenge         String
+  goals2027         String
+  contactConsent    Boolean
+  marketingConsent  Boolean  @default(false)
+
+  website           String?
+  socialLinks       String?
+  location          String?
+  investmentPlans   String?
+  monthlyBudget     String?
+  heardAbout        String?
+
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  utmTerm           String?
+  utmContent        String?
+  referrer          String?
+  landingUrl        String?
+
+  /// NEW · CONTACTED · SHORTLISTED · SELECTED · NOT_SELECTED · CLIENT
+  status            String   @default("NEW")
+  notes             String?
+
+  @@index([createdAt])
+  @@index([email])
+  @@index([status])
+}
+
+/// Anonymous campaign counters: no names, emails, IPs or cookies. One row
+/// per page view, form start or submission, with the UTM source only.
+model CampaignEvent {
+  id          String   @id @default(cuid())
+  campaign    String
+  type        String
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  createdAt   DateTime @default(now())
+
+  @@index([campaign, type, createdAt])
+}

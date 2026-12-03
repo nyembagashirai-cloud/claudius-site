@@ -4,12 +4,14 @@ import { prisma } from '@/lib/db/client';
 export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboard() {
-  const [projects, published, media, enquiries, clients] = await Promise.all([
+  const [projects, published, media, enquiries, clients, applications, newApplications] = await Promise.all([
     prisma.project.count(),
     prisma.project.count({ where: { status: 'PUBLISHED' } }),
     prisma.media.count(),
     prisma.enquiry.count(),
     prisma.client.count(),
+    prisma.brandAuditApplication.count(),
+    prisma.brandAuditApplication.count({ where: { status: 'NEW' } }),
   ]);
 
   const recent = await prisma.enquiry.findMany({ orderBy: { createdAt: 'desc' }, take: 5 });
@@ -42,6 +44,13 @@ export default async function AdminDashboard() {
           <p className="admin-sub">{enquiries} received</p>
         </div>
       </div>
+
+      <Link href="/admin/applications" className="a-card" style={{ display: 'block' }}>
+        <h2>Brand audit applications</h2>
+        <p className="admin-sub">
+          {applications} received · {newApplications} awaiting follow-up →
+        </p>
+      </Link>
 
       {clients === 0 ? (
         <p className="a-note">

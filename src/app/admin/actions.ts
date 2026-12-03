@@ -193,3 +193,27 @@ export async function deleteMedia(formData: FormData) {
   await prisma.media.delete({ where: { id: String(formData.get('id')) } });
   revalidatePath('/admin/media');
 }
+
+/* ------------------------------------------------------ brand audit leads */
+
+const applicationUpdate = z.object({
+  id: z.string().min(1),
+  status: z.enum(['NEW', 'CONTACTED', 'SHORTLISTED', 'SELECTED', 'NOT_SELECTED', 'CLIENT']),
+  notes: z.string().max(5000).optional(),
+});
+
+export async function updateApplication(formData: FormData) {
+  await requireSession();
+  const parsed = applicationUpdate.safeParse({
+    id: formData.get('id'),
+    status: formData.get('status'),
+    notes: String(formData.get('notes') ?? ''),
+  });
+  if (!parsed.success) return;
+  await prisma.brandAuditApplication.update({
+    where: { id: parsed.data.id },
+    data: { status: parsed.data.status, notes: parsed.data.notes?.trim() || null },
+  });
+  revalidatePath('/admin/applications');
+  revalidatePath(`/admin/applications/${parsed.data.id}`);
+}
