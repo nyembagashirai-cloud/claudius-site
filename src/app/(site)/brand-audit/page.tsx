@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Media from '@/components/primitives/Media';
+import Image from 'next/image';
 import Reveal from '@/components/primitives/Reveal';
 import SplitLines from '@/components/primitives/SplitLines';
 import ApplicationForm from '@/components/brand-audit/ApplicationForm';
@@ -12,6 +12,7 @@ import {
   brandAuditOpen,
 } from '@/content/brand-audit';
 import { getSiteSettings } from '@/lib/content';
+import { clientLogos } from '@/content/site';
 
 /**
  * Re-rendered every five minutes so the page swaps to its closed state soon
@@ -41,35 +42,10 @@ export const metadata: Metadata = {
   },
 };
 
-const FRAMES = [
-  {
-    media: {
-      src: '/images/opal/shelf-facings.jpg',
-      alt: 'Opal washing powder packs on a supermarket shelf',
-      ratio: '4:5' as const,
-      slot: 'Shelf',
-    },
-    note: 'Shelf presence',
-  },
-  {
-    media: {
-      src: '/images/medtech/roadshow-promoters.jpg',
-      alt: 'Brand promoters at a consumer roadshow',
-      ratio: '4:5' as const,
-      slot: 'Roadshow',
-    },
-    note: 'In the street',
-  },
-  {
-    media: {
-      src: '/images/medtech/eilts-still-life.jpg',
-      alt: 'E.IL.T’s perfume bottles in a styled still life',
-      ratio: '4:5' as const,
-      slot: 'Packaging',
-    },
-    note: 'On the pack',
-  },
-];
+/** Brands we have worked with, shown as proof rather than decoration. */
+const LOGOS = ['HULETTS', 'INSURANCE COUNCIL OF ZIMBABWE', 'SANCTUARY INSURANCE', 'FINE & COUNTRY PROPERTY PASSPORT', 'OPAL', 'SILKÉA', 'SATISKIN', 'SHOWER TO SHOWER']
+  .map((name) => clientLogos.find((l) => l.name === name))
+  .filter((l): l is NonNullable<typeof l> => Boolean(l));
 
 export default async function BrandAuditPage() {
   const open = brandAuditOpen();
@@ -100,13 +76,6 @@ export default async function BrandAuditPage() {
         <div className="ba-hero-foot">
           <Reveal delay={260} className="ba-hero-left">
             <p className="cta-sub">Let’s find out.</p>
-            <ul className="ba-thumbs" aria-label="Examples of our work">
-              {FRAMES.map((f) => (
-                <li key={f.note} className="ba-thumb">
-                  <Media media={f.media} fill sizes="120px" />
-                </li>
-              ))}
-            </ul>
           </Reveal>
           <Reveal delay={340} className="ba-hero-copy">
             <p className="t-body-l">
@@ -124,6 +93,17 @@ export default async function BrandAuditPage() {
               <p className="t-label mt-8 text-teal-700">Applications for this round have closed.</p>
             )}
           </Reveal>
+        </div>
+
+        <div className="ba-logos">
+          <p className="t-label text-graphite">Brands we’ve worked with</p>
+          <ul>
+            {LOGOS.map((l) => (
+              <li key={l.name}>
+                <Image src={l.src} alt={l.name} width={880} height={320} sizes="(max-width: 700px) 22vw, 130px" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
